@@ -1,0 +1,91 @@
+
+{% extends "base.html" %}
+
+{% block title %}Statistiques{% endblock %}
+
+{% block content %}
+
+<h2 class="fw-bold mb-4">Tableau de bord - Statistiques</h2>
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+        <div class="card p-4 text-center">
+            <h6 class="text-muted">Total des étudiants</h6>
+            <h1 class="text-primary fw-bold">{{ total }}</h1>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-4 text-center">
+            <h6 class="text-muted">Nombre de filières</h6>
+            <h1 class="text-success fw-bold">{{ filieres|length }}</h1>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-4 text-center">
+            <h6 class="text-muted">Nombre de niveaux</h6>
+            <h1 class="text-info fw-bold">{{ niveaux|length }}</h1>
+        </div>
+    </div>
+
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h4 class="mb-3">Étudiants par filière</h4>
+
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Filière</th>
+                        <th>Nombre</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for f in filieres %}
+                    <tr>
+                        <td>{{ f[0] }}</td>
+                        <td>{{ f[1] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="2">Aucune donnée</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h4 class="mb-3">Étudiants par niveau</h4>
+
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Niveau</th>
+                        <th>Nombre</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for n in niveaux %}
+                    <tr>
+                        <td>{{ n[0] }}</td>
+                        <td>{{ n[1] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="2">Aucune donnée</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

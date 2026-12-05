@@ -1,0 +1,71 @@
+
+{% extends "base.html" %}
+
+{% block title %}Modifier un étudiant{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+
+        <div class="card p-4">
+            <h2 class="fw-bold mb-4">Modifier un étudiant</h2>
+
+            <form method="POST">
+
+                <div class="mb-3">
+                    <label class="form-label">Numéro</label>
+                    <input type="text" class="form-control"
+                           value="{{ etudiant.numero }}" disabled>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Nom</label>
+                    <input type="text" name="nom" class="form-control"
+                           value="{{ etudiant.nom }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Prénom</label>
+                    <input type="text" name="prenom" class="form-control"
+                           value="{{ etudiant.prenom }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control"
+                           value="{{ etudiant.email }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Filière</label>
+                    <input type="text" name="filiere" class="form-control"
+                           value="{{ etudiant.filiere }}" required>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Niveau</label>
+                    <select name="niveau" class="form-select" required>
+                        <option value="L1" {% if etudiant.niveau == 'L1' %}selected{% endif %}>L1</option>
+                        <option value="L2" {% if etudiant.niveau == 'L2' %}selected{% endif %}>L2</option>
+                        <option value="L3" {% if etudiant.niveau == 'L3' %}selected{% endif %}>L3</option>
+                        <option value="M1" {% if etudiant.niveau == 'M1' %}selected{% endif %}>M1</option>
+                        <option value="M2" {% if etudiant.niveau == 'M2' %}selected{% endif %}>M2</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Enregistrer les modifications
+                </button>
+
+                <a href="/etudiants" class="btn btn-secondary">
+                    Retour
+                </a>
+
+            </form>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

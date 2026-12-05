@@ -1,0 +1,141 @@
+
+{% extends "base.html" %}
+
+{% block title %}Accueil - Gestion des Étudiants{% endblock %}
+
+{% block content %}
+
+<style>
+    .home-container {
+        text-align: center;
+        padding: 30px 15px;
+    }
+
+    .epi-logo {
+        width: 240px;
+        height: 90px;
+        overflow: hidden;
+        margin: 0 auto 25px;
+        position: relative;
+    }
+
+    .epi-logo img {
+        position: absolute;
+        width: 1000px;
+        max-width: none;
+        height: auto;
+        top: 0;
+        left: 0;
+    }
+
+    .welcome-title {
+        color: #243b55;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .welcome-text {
+        color: #666;
+        margin-bottom: 35px;
+    }
+
+    .home-card {
+        padding: 25px;
+        height: 100%;
+        border-radius: 12px;
+        background: white;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        transition: transform 0.2s;
+    }
+
+    .home-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .home-card h4 {
+        color: #243b55;
+        margin-bottom: 15px;
+        font-weight: bold;
+    }
+
+    .home-card p {
+        color: #666;
+    }
+
+    .btn {
+        border-radius: 7px;
+        padding: 9px 22px;
+    }
+</style>
+
+<div class="home-container">
+
+    <!-- Logo EPI Digital School -->
+    <div class="epi-logo">
+        <img
+            src="https://www.episup.com/sites/default/files/2026-08/Slider%20dS.png"
+            alt="EPI Digital School Sousse">
+    </div>
+
+    <!-- Titre principal -->
+    <h1 class="welcome-title">
+        Gestion des Étudiants
+    </h1>
+
+    <p class="welcome-text">
+        Bienvenue dans notre application de gestion des étudiants
+    </p>
+
+    <!-- Les fonctionnalités -->
+    <div class="row g-4">
+
+        <!-- Ajouter étudiant -->
+        <div class="col-md-4">
+            <div class="home-card">
+                <h4>Ajouter un étudiant</h4>
+                <p>
+                    Enregistrer un nouvel étudiant
+                    dans la base de données.
+                </p>
+                <a href="{{ url_for('ajouter') }}"
+                   class="btn btn-primary">
+                    Ajouter
+                </a>
+            </div>
+        </div>
+
+        <!-- Liste étudiants -->
+        <div class="col-md-4">
+            <div class="home-card">
+                <h4>Liste des étudiants</h4>
+                <p>
+                    Consulter, modifier et supprimer
+                    les étudiants.
+                </p>
+                <a href="{{ url_for('liste_etudiants') }}"
+                   class="btn btn-success">
+                    Consulter
+                </a>
+            </div>
+        </div>
+
+        <!-- Statistiques -->
+        <div class="col-md-4">
+            <div class="home-card">
+                <h4>Statistiques</h4>
+                <p>
+                    Consulter les statistiques
+                    et les informations des étudiants.
+                </p>
+                <a href="{{ url_for('statistiques') }}"
+                   class="btn btn-info text-white">
+                    Statistiques
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
