@@ -11,8 +11,7 @@ from flask import (
 
 app = Flask(__name__)
 
-DATABASE = os.environ.get("DATABASE_PATH", "database.db")
-
+DATABASE = "/tmp/database.db"
 
 # ==================================
 # 1. Database Connection
@@ -347,6 +346,9 @@ def supprimer(numero):
 # 10. Run Application
 # ==================================
 
+# Initialize database when Vercel loads the application
+init_db()
+
+# Run locally
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True)
